@@ -1,0 +1,31 @@
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.db-shm
+*.db-wal
+test_*.db*
+.pytest_cache/
+.ruff_cache/
+backend/26.1
+
+# Extension / Tooling
+extension/dist/
+frontend/.swc-cache/
+
+# Secrets & IDE
+.env
+.env.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

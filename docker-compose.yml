@@ -1,0 +1,38 @@
+services:
+  backend:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: sh -c "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 5050"
+    ports:
+      - "5050:5050"
+    environment:
+      - WEBOS_ENV=development
+      - WEBOS_CORS_ORIGINS=http://localhost:5173
+      - WEBOS_ALLOW_DEMO_SEED=false
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  kasm-chrome:
+    image: kasmweb/chrome:1.16.0
+    profiles: ["cloud-apps"]
+    shm_size: 512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - VNC_PW=webos-local-vnc
+    ports:
+      - "6901:6901"
