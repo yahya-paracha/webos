@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/press-start-2p/400.css";
+
+:root,
+[data-theme="dark"] {
+  --bg-desktop: #0B0F19;
+  --bg-wallpaper-gradient: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.22), transparent 45%), radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.18), transparent 45%), linear-gradient(135deg, #0B0F19 0%, #111827 50%, #090D16 100%);
+  --surface-window: rgba(20, 25, 38, 0.90);
+  --surface-elevated: #1A2234;
+  --surface-taskbar: rgba(11, 15, 25, 0.84);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-primary: #3B82F6;
+  --accent-secondary: #06B6D4;
+  --radius-window: 12px;
+  --blur-surface: 18px;
+  --font-ui: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="light"] {
+  --bg-desktop: #EEF2F7;
+  --bg-wallpaper-gradient: radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.16), transparent 48%), radial-gradient(circle at 82% 78%, rgba(8, 145, 178, 0.14), transparent 48%), linear-gradient(135deg, #EEF2F7 0%, #E2E8F0 50%, #F8FAFC 100%);
+  --surface-window: rgba(255, 255, 255, 0.92);
+  --surface-elevated: #FFFFFF;
+  --surface-taskbar: rgba(248, 250, 252, 0.88);
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --text-primary: #0F172A;
+  --text-muted: #475569;
+  --accent-primary: #2563EB;
+  --accent-secondary: #0891B2;
+  --radius-window: 12px;
+  --blur-surface: 16px;
+}
+
+[data-theme="cyberpunk"] {
+  --bg-desktop: #090514;
+  --bg-wallpaper-gradient: radial-gradient(circle at 25% 15%, rgba(255, 42, 133, 0.25), transparent 45%), radial-gradient(circle at 75% 85%, rgba(0, 240, 255, 0.22), transparent 45%), linear-gradient(135deg, #090514 0%, #160A2B 55%, #07030F 100%);
+  --surface-window: rgba(18, 10, 36, 0.92);
+  --surface-elevated: #241447;
+  --surface-taskbar: rgba(9, 5, 20, 0.88);
+  --border-subtle: rgba(255, 42, 133, 0.35);
+  --text-primary: #F5F3FF;
+  --text-muted: #C4B5FD;
+  --accent-primary: #FF2A85;
+  --accent-secondary: #00F0FF;
+  --radius-window: 4px;
+  --blur-surface: 12px;
+}
+
+[data-theme="retro"] {
+  --bg-desktop: #008080;
+  --bg-wallpaper-gradient: linear-gradient(180deg, #008080 0%, #006B6B 100%);
+  --surface-window: #C0C0C0;
+  --surface-elevated: #DFDFDF;
+  --surface-taskbar: #C0C0C0;
+  --border-subtle: #808080;
+  --text-primary: #000000;
+  --text-muted: #404040;
+  --accent-primary: #000080;
+  --accent-secondary: #800080;
+  --radius-window: 0px;
+  --blur-surface: 0px;
+  --font-ui: 'Press Start 2P', monospace;
+}
+
+[data-theme="forest"] {
+  --bg-desktop: #0D1B14;
+  --bg-wallpaper-gradient: radial-gradient(circle at 20% 25%, rgba(34, 197, 94, 0.20), transparent 48%), radial-gradient(circle at 80% 75%, rgba(234, 179, 8, 0.14), transparent 48%), linear-gradient(135deg, #0D1B14 0%, #13281E 50%, #09130E 100%);
+  --surface-window: rgba(19, 34, 26, 0.92);
+  --surface-elevated: #1C3125;
+  --surface-taskbar: rgba(13, 27, 20, 0.86);
+  --border-subtle: rgba(134, 239, 172, 0.18);
+  --text-primary: #ECFDF5;
+  --text-muted: #86EFAC;
+  --accent-primary: #22C55E;
+  --accent-secondary: #EAB308;
+  --radius-window: 14px;
+  --blur-surface: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-desktop);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+
+[data-theme="retro"] * {
+  font-size: 11px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.webos-glass {
+  background: var(--surface-window);
+  backdrop-filter: blur(var(--blur-surface));
+  -webkit-backdrop-filter: blur(var(--blur-surface));
+  border: 1px solid var(--border-subtle);
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
